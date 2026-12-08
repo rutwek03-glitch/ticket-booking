@@ -10,7 +10,11 @@
       "description": "A fast-paced thriller set on an overnight train.",
       "rows": 8,
       "cols": 12,
-      "priceTiers": { "A-C": 300, "D-F": 200, "G-H": 150 },
+      "priceTiers": {
+        "A-C": 300,
+        "D-F": 200,
+        "G-H": 150
+      },
       "organizerId": 2
     },
     {
@@ -23,7 +27,11 @@
       "description": "A family comedy full of mix-ups and big laughs.",
       "rows": 8,
       "cols": 10,
-      "priceTiers": { "A-C": 250, "D-F": 180, "G-H": 120 },
+      "priceTiers": {
+        "A-C": 250,
+        "D-F": 180,
+        "G-H": 120
+      },
       "organizerId": 2
     },
     {
@@ -36,7 +44,11 @@
       "description": "Live performances by five upcoming indie bands.",
       "rows": 10,
       "cols": 14,
-      "priceTiers": { "A-C": 800, "D-G": 500, "H-J": 300 },
+      "priceTiers": {
+        "A-C": 800,
+        "D-G": 500,
+        "H-J": 300
+      },
       "organizerId": 2
     },
     {
@@ -49,7 +61,11 @@
       "description": "An evening with three of the city's best comedians.",
       "rows": 6,
       "cols": 12,
-      "priceTiers": { "A-B": 600, "C-D": 400, "E-F": 250 },
+      "priceTiers": {
+        "A-B": 600,
+        "C-D": 400,
+        "E-F": 250
+      },
       "organizerId": 2
     },
     {
@@ -62,7 +78,11 @@
       "description": "A space adventure with stunning visuals.",
       "rows": 8,
       "cols": 12,
-      "priceTiers": { "A-C": 350, "D-F": 250, "G-H": 180 },
+      "priceTiers": {
+        "A-C": 350,
+        "D-F": 250,
+        "G-H": 180
+      },
       "organizerId": 2
     },
     {
@@ -75,11 +95,48 @@
       "description": "A day of talks and demos from industry speakers.",
       "rows": 10,
       "cols": 16,
-      "priceTiers": { "A-D": 500, "E-J": 300 },
+      "priceTiers": {
+        "A-D": 500,
+        "E-J": 300
+      },
       "organizerId": 2
     }
   ],
   "bookings": [
-  { "id": 1, "eventId": 1, "userId": 3, "seats": ["A1", "A2", "B5"], "total": 900, "status": "confirmed" }
-]
+    {
+      "id": 1,
+      "eventId": 1,
+      "userId": 3,
+      "seats": [
+        "A1",
+        "A2",
+        "B5"
+      ],
+      "total": 900,
+      "status": "confirmed"
+    },
+    {
+      "eventId": 1,
+      "eventTitle": "Midnight Express",
+      "poster": "🎬",
+      "venue": "PVR Cinemas, Screen 1",
+      "showtime": "2026-12-20T18:30",
+      "userId": 3,
+      "seats": [
+        "A4",
+        "A6"
+      ],
+      "total": 600,
+      "status": "cancelled",
+      "customer": {
+        "name": "Customer",
+        "email": "customer@test.com",
+        "phone": "1234567890"
+      },
+      "paymentMethod": "upi",
+      "paymentRef": "PAY-1796734830198",
+      "createdAt": "2026-12-08T13:00:30.198Z",
+      "id": 2
+    }
+  ]
 }

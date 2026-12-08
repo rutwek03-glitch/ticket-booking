@@ -1,20 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { fetchEventById } from '../api/events';
 import { fetchBookedSeats } from '../api/bookings';
 import { useBooking } from '../context/BookingContext';
 import SeatMap from '../components/SeatMap';
 import { MAX_SEATS, allSeatIds, getPriceForSeat, totalPrice } from '../utils/seatHelpers';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 export default function SeatSelection() {
   const { id } = useParams();
-  const navigate = useNavigate();
+    const navigate = useNavigate();
+  const location = useLocation();
   const { state, dispatch } = useBooking();
 
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(location.state?.notice || '');
   const [checking, setChecking] = useState(false);
 
   const stateRef = useRef(state);
