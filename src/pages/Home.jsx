@@ -1,35 +1,60 @@
-import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import Can from '../components/Can';
+import { useEffect, useMemo, useState } from 'react';
+import { fetchEvents } from '../api/events';
+import EventCard from '../components/EventCard';
+import FilterBar from '../components/FilterBar';
+
+const INITIAL_FILTERS = { search: '', type: 'all', date: '', maxPrice: '' };
 
 export default function Home() {
-  const { user, role, logout } = useAuth();
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [filters, setFilters] = useState(INITIAL_FILTERS);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchEvents(controller.signal)
+      .then(setEvents)
+      .catch((err) => {
+        if (err.name !== 'AbortError') setError(err.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const filtered = useMemo(() => {
+    return events.filter((ev) => {
+      const matchesSearch =
+        !filters.search ||
+        ev.title.toLowerCase().includes(filters.search.toLowerCase());
+      const matchesType = filters.type === 'all' || ev.type === filters.type;
+      const matchesDate = !filters.date || ev.showtime.startsWith(filters.date);
+      const matchesPrice =
+        !filters.maxPrice ||
+        Math.min(...Object.values(ev.priceTiers)) <= Number(filters.maxPrice);
+      return matchesSearch && matchesType && matchesDate && matchesPrice;
+    });
+  }, [events, filters]);
 
   return (
-    <main style={{ padding: 16 }}>
-      <h1>Home</h1>
+    <section>
+      <h1>Movies & Events</h1>
+      <FilterBar filters={filters} onChange={setFilters} />
 
-      {user ? (
-        <p>
-          Logged in as <strong>{user.name}</strong> ({role}){' '}
-          <button onClick={logout}>Logout</button>
-        </p>
-      ) : (
-        <p>
-          <Link to="/login">Login</Link>
-        </p>
-      )}
+      {loading && <p>Loading events…</p>}
+      {error && <p role="alert" style={{ color: 'crimson' }}>{error}. Is the API running (npm run api)?</p>}
 
-      <nav>
-        <ul>
-          <li><Link to="/tickets">My Tickets (customer only)</Link></li>
-          <li><Link to="/organizer">Organizer Dashboard</Link></li>
-        </ul>
-      </nav>
+      {!loading && !error && filtered.length === 0 && <p>No events match your filters.</p>}
 
-      <Can permission="create_event">
-        <p>You can see this because your role has the create_event permission.</p>
-      </Can>
-    </main>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+        {filtered.map((ev) => (
+          <EventCard key={ev.id} event={ev} />
+        ))}
+      </div>
+    </section>
   );
 }
