@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import EventDetail from './pages/EventDetail';
+import SeatSelection from './pages/SeatSelection';
 import Login from './pages/Login';
 import AccessDenied from './pages/AccessDenied';
 
@@ -16,7 +17,8 @@ export default function App() {
         <Route path="/access-denied" element={<AccessDenied />} />
 
         <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
-          <Route path="/events/:id/seats" element={<h1>Seat Selection (coming next)</h1>} />
+          <Route path="/events/:id/seats" element={<SeatSelection />} />
+          <Route path="/events/:id/checkout" element={<h1>Checkout (coming next)</h1>} />
           <Route path="/tickets" element={<h1>My Tickets</h1>} />
         </Route>
 

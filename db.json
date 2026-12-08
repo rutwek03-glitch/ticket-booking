@@ -79,5 +79,7 @@
       "organizerId": 2
     }
   ],
-  "bookings": []
+  "bookings": [
+  { "id": 1, "eventId": 1, "userId": 3, "seats": ["A1", "A2", "B5"], "total": 900, "status": "confirmed" }
+]
 }
