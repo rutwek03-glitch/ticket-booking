@@ -8,6 +8,8 @@ import Checkout from './pages/Checkout';
 import MyTickets from './pages/MyTickets';
 import Login from './pages/Login';
 import AccessDenied from './pages/AccessDenied';
+import Dashboard from './pages/organizer/Dashboard';
+import CreateListing from './pages/organizer/CreateListing';
 
 export default function App() {
   return (
@@ -25,8 +27,8 @@ export default function App() {
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={['organizer', 'admin']} />}>
-          <Route path="/organizer" element={<h1>Organizer Dashboard</h1>} />
-          <Route path="/organizer/new" element={<h1>Create Listing</h1>} />
+          <Route path="/organizer" element={<Dashboard />} />
+          <Route path="/organizer/new" element={<CreateListing />} />
         </Route>
       </Route>
     </Routes>

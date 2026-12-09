@@ -21,3 +21,6 @@ export const fetchUserBookings = (userId) =>
 
 export const cancelBooking = (booking) =>
   api.put(`/bookings/${booking.id}`, { ...booking, status: 'cancelled' }).then((res) => res.data);
+
+export const fetchConfirmedBookings = () =>
+  api.get('/bookings', { params: { status: 'confirmed' } }).then((res) => res.data);
