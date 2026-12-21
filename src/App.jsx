@@ -10,6 +10,7 @@ import Login from './pages/Login';
 import AccessDenied from './pages/AccessDenied';
 import Dashboard from './pages/organizer/Dashboard';
 import CreateListing from './pages/organizer/CreateListing';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         <Route element={<ProtectedRoute allowedRoles={['organizer', 'admin']} />}>
           <Route path="/organizer" element={<Dashboard />} />
           <Route path="/organizer/new" element={<CreateListing />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
     </Routes>
