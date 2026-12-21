@@ -1,20 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { fetchEventById } from '../api/events';
 import { fetchBookedSeats } from '../api/bookings';
 import { useBooking } from '../context/BookingContext';
 import SeatMap from '../components/SeatMap';
 import { MAX_SEATS, allSeatIds, getPriceForSeat, totalPrice } from '../utils/seatHelpers';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 export default function SeatSelection() {
   const { id } = useParams();
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const location = useLocation();
   const { state, dispatch } = useBooking();
 
   const [event, setEvent] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null); // { id, message }
   const [notice, setNotice] = useState(location.state?.notice || '');
   const [checking, setChecking] = useState(false);
 
@@ -26,8 +25,6 @@ export default function SeatSelection() {
   // Load event + already booked seats
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError('');
 
     Promise.all([
       fetchEventById(id, controller.signal),
@@ -39,14 +36,14 @@ export default function SeatSelection() {
         setEvent(ev);
       })
       .catch((err) => {
-        if (err.name !== 'AbortError') setError(err.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        if (err.name !== 'AbortError') setFailure({ id, message: err.message });
       });
 
     return () => controller.abort();
   }, [id, dispatch]);
+
+  const error = failure?.id === id ? failure.message : '';
+  const loading = !error && String(event?.id) !== id;
 
   // Simulate another customer booking a random seat every 20 seconds
   useEffect(() => {
@@ -90,9 +87,8 @@ export default function SeatSelection() {
     }
   };
 
-  if (loading) return <p>Loading seats…</p>;
   if (error) return <p role="alert" style={{ color: 'crimson' }}>{error}</p>;
-  if (!event) return null;
+  if (loading) return <p>Loading seats…</p>;
 
   return (
     <section>

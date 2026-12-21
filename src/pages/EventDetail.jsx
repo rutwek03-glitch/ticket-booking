@@ -8,29 +8,26 @@ export default function EventDetail() {
   const { id } = useParams();
   const { user } = useAuth();
   const [event, setEvent] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null); // { id, message }
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError('');
 
     fetchEventById(id, controller.signal)
       .then(setEvent)
       .catch((err) => {
-        if (err.name !== 'AbortError') setError(err.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        if (err.name !== 'AbortError') setFailure({ id, message: err.message });
       });
 
     return () => controller.abort();
   }, [id]);
 
-  if (loading) return <p>Loading…</p>;
+  // Derived values: no setState needed inside the effect
+  const error = failure?.id === id ? failure.message : '';
+  const loading = !error && String(event?.id) !== id;
+
   if (error) return <p role="alert" style={{ color: 'crimson' }}>{error}</p>;
-  if (!event) return null;
+  if (loading) return <p>Loading…</p>;
 
   return (
     <article>
